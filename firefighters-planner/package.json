@@ -1,0 +1,39 @@
+{
+  "name": "firefighters-planner",
+  "version": "1.0.0",
+  "description": "MVP for the Firefighters Planner",
+  "author": "Firefighters Planner Team",
+  "license": "ISC",
+  "private": true,
+  "main": "index.js",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=@firefighters-planner/backend",
+    "dev:frontend": "npm run dev --workspace=@firefighters-planner/frontend",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=@firefighters-planner/backend",
+    "build:frontend": "npm run build --workspace=@firefighters-planner/frontend",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write .",
+    "db:generate": "npm run db:generate --workspace=@firefighters-planner/backend",
+    "db:migrate": "npm run db:migrate --workspace=@firefighters-planner/backend",
+    "db:seed": "npm run db:seed --workspace=@firefighters-planner/backend"
+  },
+  "keywords": ["firefighters", "scheduling", "planning", "emergency", "hackathon"],
+  "type": "commonjs", 
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
